@@ -1,0 +1,32 @@
+{
+  "id": "/vanphong/",
+  "name": "Văn Phòng Gọn – ORVANE",
+  "short_name": "Văn Phòng Gọn",
+  "description": "Soạn văn bản, bảng tính, trình chiếu và công cụ PDF miễn phí, chạy ngay trên máy.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4efe6",
+  "theme_color": "#1d1b17",
+  "lang": "vi",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Văn bản", "url": "./docs.html" },
+    { "name": "Bảng tính", "url": "./sheets.html" },
+    { "name": "Trình chiếu", "url": "./slides.html" },
+    { "name": "Công cụ PDF", "url": "./pdf.html" }
+  ],
+  "file_handlers": [
+    { "action": "./index.html", "accept": {
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document": [".docx"],
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"],
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation": [".pptx"],
+      "application/pdf": [".pdf"],
+      "text/csv": [".csv"]
+    } }
+  ]
+}

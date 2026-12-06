@@ -1,0 +1,101 @@
+name: Văn Phòng Gọn – bản cài Windows
+on:
+  workflow_dispatch:
+    inputs:
+      release: { description: "Tạo GitHub Release sau khi kiểm thử đạt", type: boolean, default: false }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: desktop/vanphong } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: desktop/vanphong/package-lock.json }
+      - run: npm ci
+      - name: Đóng gói NSIS + portable
+        run: npm run dist
+      - name: Băm SHA-256
+        shell: pwsh
+        run: Get-ChildItem dist\*.exe | ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Tee-Object dist\SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: vanphong-windows, path: "desktop/vanphong/dist/*.exe\ndesktop/vanphong/dist/SHA256SUMS.txt", retention-days: 30 }
+      - name: Cài thử (im lặng) và kiểm tra lối tắt, liên kết file
+        shell: pwsh
+        run: |
+          $p = Start-Process dist\VanPhongGon-Setup-1.0.0.exe -ArgumentList '/S','/D=C:\VPG' -Wait -PassThru
+          "installer exit=$($p.ExitCode)"
+          Get-ChildItem C:\VPG | Select-Object -First 12 | Format-Table Name
+          if (!(Test-Path C:\VPG\VanPhongGon.exe)) { throw "thiếu VanPhongGon.exe" }
+          $desk = Get-ChildItem "$env:USERPROFILE\Desktop","$env:PUBLIC\Desktop" -Filter *.lnk -ErrorAction SilentlyContinue
+          $menu = Get-ChildItem "$env:APPDATA\Microsoft\Windows\Start Menu\Programs" -Filter *.lnk -Recurse -ErrorAction SilentlyContinue
+          "Desktop lnk: $($desk.Name -join ', ')"; "StartMenu lnk: $($menu.Name -join ', ')"
+          if (-not ($desk | ? { $_.Name -like 'V*Ph*ng G*n.lnk' })) { throw "thiếu lối tắt Desktop" }
+          if (-not ($menu | ? { $_.Name -like 'V*Ph*ng G*n.lnk' })) { throw "thiếu lối tắt Start Menu" }
+          foreach ($e in 'docx','doc','odt','rtf','md','xlsx','xls','xlsm','csv','ods','pptx','pdf') {
+            $k = "HKCU:\Software\Classes\.$e"
+            if (-not (Test-Path $k)) { throw "thiếu liên kết .$e" }
+            "assoc .$e -> " + (Get-ItemProperty $k).'(default)'
+          }
+          Get-ChildItem HKCU:\Software\Classes\ -ErrorAction SilentlyContinue | ? { $_.PSChildName -like '*VanPhong*' -or $_.PSChildName -like '*orvane*' } | Select-Object -First 5 PSChildName
+      - name: Kiểm thử đầu-cuối trên bản đã cài
+        shell: pwsh
+        env: { VPG_EXE: 'C:\VPG\VanPhongGon.exe', VPG_SHOTS: '${{ github.workspace }}\shots', VPG_SAVE: '${{ github.workspace }}\saved' }
+        run: |
+          npx playwright-core --version
+          node tests/e2e.js
+      - name: Chụp màn hình thật của máy
+        if: always()
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b=[System.Windows.Forms.SystemInformation]::VirtualScreen; $bmp=New-Object Drawing.Bitmap $b.Width,$b.Height
+          [Drawing.Graphics]::FromImage($bmp).CopyFromScreen($b.Location,[Drawing.Point]::Empty,$b.Size)
+          New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\shots" | Out-Null
+          $bmp.Save("$env:GITHUB_WORKSPACE\shots\99-desktop.png")
+      - name: Mở lại file đã lưu (python + LibreOffice)
+        if: always()
+        shell: pwsh
+        run: |
+          pip install -q python-docx openpyxl python-pptx pypdf
+          Get-ChildItem "$env:GITHUB_WORKSPACE\saved" -ErrorAction SilentlyContinue | Format-Table Name,Length
+          choco install libreoffice-fresh -y --no-progress 2>&1 | Select-Object -Last 2
+          $so = (Get-Command soffice -ErrorAction SilentlyContinue).Source; if (-not $so) { $so = 'C:\Program Files\LibreOffice\program\soffice.exe' }
+          New-Item -ItemType Directory -Force "$env:GITHUB_WORKSPACE\lo" | Out-Null
+          Get-ChildItem "$env:GITHUB_WORKSPACE\saved\*" -Include *.docx,*.xlsx,*.pptx,*.pdf -ErrorAction SilentlyContinue | ForEach-Object {
+            "LibreOffice mở $($_.Name)"; & $so --headless --convert-to pdf --outdir "$env:GITHUB_WORKSPACE\lo" $_.FullName 2>&1 | Select-Object -Last 2 }
+          Get-ChildItem "$env:GITHUB_WORKSPACE\lo" | Format-Table Name,Length
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: vanphong-kiem-thu, path: "shots\nsaved\nlo", retention-days: 30 }
+        # đường dẫn tương đối workspace gốc
+      - name: Gỡ cài và kiểm tra sạch
+        shell: pwsh
+        run: |
+          $u = Get-ChildItem C:\VPG -Filter 'Uninstall*.exe' | Select-Object -First 1
+          Get-Process | ? { $_.ProcessName -like 'VanPhong*' } | Stop-Process -Force -ErrorAction SilentlyContinue; Start-Sleep 3
+          Start-Process $u.FullName -ArgumentList '/S' -Wait
+          for ($i=0; $i -lt 30; $i++) { Start-Sleep 2; if (-not (Get-ChildItem $env:APPDATA,$env:LOCALAPPDATA -Directory -ErrorAction SilentlyContinue | ? { $_.Name -match 'V.n Ph|VanPhong|vanphong' }) -and -not (Test-Path C:\VPG\VanPhongGon.exe)) { break } }
+          "còn thư mục cài: $(Test-Path C:\VPG\VanPhongGon.exe)"
+          if (Test-Path C:\VPG\VanPhongGon.exe) { throw "gỡ cài chưa sạch" }
+          $left = Get-ChildItem $env:APPDATA,$env:LOCALAPPDATA -Directory -ErrorAction SilentlyContinue | ? { $_.Name -match 'V.n Ph|VanPhong|vanphong' }
+          "thư mục dữ liệu còn lại: $($left.FullName -join ' ; ')"
+          $left | % { Get-ChildItem $_.FullName -Recurse -Force -ErrorAction SilentlyContinue | Select-Object -First 8 FullName }
+          Get-Process | ? { $_.ProcessName -match 'VanPhong|Un_A|Uninstall' } | Format-Table ProcessName,Id
+          if ($left) { throw "còn dữ liệu app: $($left.Name -join ', ')" }
+      - name: Portable chạy thử
+        shell: pwsh
+        run: |
+          $f = (Resolve-Path tests\fixtures\mau.docx).Path
+          $p = Start-Process dist\VanPhongGon-Portable-1.0.0.exe -ArgumentList "`"$f`"" -PassThru; Start-Sleep 15
+          "portable chạy: $(-not $p.HasExited)"; Get-Process | ? { $_.ProcessName -like 'VanPhong*' } | Format-Table ProcessName,Id
+          if (-not (Get-Process | ? { $_.ProcessName -like 'VanPhong*' })) { throw "portable không chạy" }
+          Get-Process | ? { $_.ProcessName -like 'VanPhong*' } | Stop-Process -Force
+      - name: Phát hành
+        if: github.event.inputs.release == 'true'
+        shell: pwsh
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release create v1.0.0 dist\VanPhongGon-Setup-1.0.0.exe dist\VanPhongGon-Portable-1.0.0.exe dist\SHA256SUMS.txt --repo ${{ github.repository }} --title "Văn Phòng Gọn 1.0.0 cho Windows" --notes-file RELEASE_NOTES.md

@@ -1,0 +1,17 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>Đang mở tệp…</title></head>
+<body style="background:#f4efe6;color:#1d1b17;font:16px system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0"><p>Đang mở tệp…</p>
+<script>
+(async () => {
+  const to = new URLSearchParams(location.search).get('to') || 'index.html';
+  try {
+    const list = await window.__vpgNative.take();
+    if (list && list.length) {
+      const files = list.map(o => new File([o.data], o.name, { type: o.type || '' }));
+      const db = await new Promise((res, rej) => { const r = indexedDB.open('vpg-handoff', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+      await new Promise((res, rej) => { const t = db.transaction('f', 'readwrite'); t.objectStore('f').put(files, 'cur'); t.oncomplete = res; t.onerror = () => rej(t.error); });
+      db.close();
+    }
+  } catch (e) { console.error('handoff', e); }
+  location.replace('./' + to + '?open=1');
+})();
+</script></body></html>

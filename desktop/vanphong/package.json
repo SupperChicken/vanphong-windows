@@ -1,0 +1,29 @@
+{
+  "name": "vanphong-gon-desktop",
+  "version": "1.0.0",
+  "productName": "Văn Phòng Gọn",
+  "description": "Văn Phòng Gọn – bản cài cho Windows (Electron, chạy offline)",
+  "author": "ORVANE <orvane.vn>",
+  "homepage": "https://orvane.vn/vanphong/",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "prepare-www": "node scripts/prepare-www.js",
+    "icons": "node scripts/make-icons.js",
+    "start": "npm run prepare-www && electron .",
+    "dist": "npm run prepare-www && electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.65.2",
+    "png-to-ico": "^3.0.2",
+    "resedit": "^3.1.1",
+    "sharp": "^0.35.6"
+  },
+  "dependencies": {
+    "adm-zip": "^0.6.1",
+    "word-extractor": "^1.0.4"
+  }
+}

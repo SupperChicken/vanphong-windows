@@ -1,0 +1,43 @@
+appId: vn.orvane.vanphong
+productName: Văn Phòng Gọn
+copyright: © 2026 ORVANE
+executableName: VanPhongGon
+directories: { output: dist, buildResources: build }
+files: [ "src/**", "www/**", "package.json" ]
+extraResources: [ { from: build/icon.ico, to: icon.ico } ]
+asar: true
+compression: maximum
+afterPack: scripts/after-pack.js
+win:
+  icon: build/icon.ico
+  target: [ { target: nsis, arch: [x64] }, { target: portable, arch: [x64] } ]
+  signAndEditExecutable: false
+  fileAssociations:
+    - { ext: docx, name: Tài liệu Word, description: Tài liệu Word (Văn Phòng Gọn), role: Editor }
+    - { ext: doc,  name: Tài liệu Word cũ, description: Tài liệu Word 97-2003, role: Editor }
+    - { ext: odt,  name: Tài liệu OpenDocument, description: Văn bản OpenDocument, role: Editor }
+    - { ext: rtf,  name: Tài liệu RTF, description: Văn bản RTF, role: Editor }
+    - { ext: md,   name: Tài liệu Markdown, description: Tài liệu Markdown, role: Editor }
+    - { ext: xlsx, name: Bảng tính Excel, description: Bảng tính Excel (Văn Phòng Gọn), role: Editor }
+    - { ext: xls,  name: Bảng tính Excel cũ, description: Bảng tính Excel 97-2003, role: Editor }
+    - { ext: xlsm, name: Bảng tính Excel macro, description: Bảng tính Excel có macro, role: Editor }
+    - { ext: csv,  name: Bảng tính CSV, description: Bảng tính CSV, role: Editor }
+    - { ext: ods,  name: Bảng tính OpenDocument, description: Bảng tính OpenDocument, role: Editor }
+    - { ext: pptx, name: Bài trình chiếu PowerPoint, description: Bài trình chiếu PowerPoint (Văn Phòng Gọn), role: Editor }
+    - { ext: pdf,  name: Tài liệu PDF, description: Tài liệu PDF (Văn Phòng Gọn), role: Editor }
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Văn Phòng Gọn
+  deleteAppDataOnUninstall: true
+  runAfterFinish: true
+  language: "1066"
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  artifactName: VanPhongGon-Setup-${version}.exe
+portable:
+  artifactName: VanPhongGon-Portable-${version}.exe

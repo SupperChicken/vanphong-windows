@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Công cụ PDF – Văn Phòng Gọn</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#1d1b17"><script src="/ttt-log.js" defer></script>
+<style>body{--accent:var(--pdf);flex-direction:column;height:100vh;display:flex;overflow:hidden}.bar{border-bottom:1px solid var(--line);background:#fffdf7;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;display:flex}.bar .sep{background:var(--line);width:1px;height:24px;margin:0 4px}.bar .grow{flex:1}.chip{color:var(--pdf);background:#efe2f0;border-radius:999px;align-items:center;gap:6px;padding:2px 10px;font-size:13px;font-weight:600;display:inline-flex}.chip button{color:inherit;background:0 0;border:0;padding:0 2px;font-size:15px}#main{flex:1;padding:18px;overflow:auto}#empty{text-align:center;max-width:640px;margin:8vh auto}#empty h2{margin:0 0 8px;font-family:Iowan Old Style,Georgia,serif;font-size:38px}#empty p{color:var(--ink2)}.dz{border:2px dashed var(--ink);cursor:pointer;background:#fffdf7;border-radius:14px;margin:20px 0;padding:34px;display:block}.dz:hover,.dz.drop-on{background:#f3e8f4}.acts{flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px;display:flex}#grid{grid-template-columns:repeat(auto-fill,minmax(var(--cw,170px),1fr));gap:16px;display:grid}.pg{cursor:grab;-webkit-user-select:none;user-select:none;background:#fff;border:2px solid #0000;border-radius:8px;padding:8px 8px 6px;position:relative;box-shadow:0 1px 3px #0002}.pg.sel{border-color:var(--pdf);background:#f6edf7}.pg.over{outline:3px solid var(--gold)}.pg .th{background:#e9e4d9;border-radius:3px;justify-content:center;align-items:center;min-height:140px;display:flex;overflow:hidden}.pg canvas,.pg .th img,.pg .blank{background:#fff;max-width:100%;max-height:100%;display:block;box-shadow:0 1px 4px #0003}.pg .cap{color:var(--ink2);justify-content:space-between;gap:6px;margin-top:5px;font-size:12px;display:flex}.pg .cap span:first-child{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.pg .ck{width:18px;height:18px;accent-color:var(--pdf);position:absolute;top:10px;left:10px}.pg .ovb{background:var(--pdf);color:#fff;border-radius:999px;padding:0 7px;font-size:11px;position:absolute;top:10px;right:10px}.modal{z-index:100;background:#000a;justify-content:center;align-items:center;padding:16px;display:none;position:fixed;inset:0}.modal.on{display:flex}#mSig{z-index:120}.card{background:var(--paper);border-radius:14px;width:100%;max-width:560px;max-height:92vh;padding:20px;overflow:auto;box-shadow:0 20px 60px #0008}.card h3{margin:0 0 12px;font-family:Iowan Old Style,Georgia,serif;font-size:24px}.card label{color:var(--ink2);margin:10px 0 3px;font-size:13px;font-weight:600;display:block}.card input[type=text],.card input[type=number],.card select,.card textarea{border:1px solid var(--line);background:#fff;border-radius:7px;width:100%;padding:7px 9px}.card .two{grid-template-columns:1fr 1fr;gap:10px;display:grid}.card .foot{justify-content:flex-end;gap:8px;margin-top:16px;display:flex}.card .hint{color:var(--ink2);margin-top:6px;font-size:12.5px}#ed{align-items:stretch}#ed .box{background:#2a2630;border-radius:14px;flex-direction:column;width:100%;max-width:1100px;height:100%;margin:auto;display:flex;overflow:hidden}#ed .etop{background:#fffdf7;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;display:flex}#ed .esc{flex:1;justify-content:center;padding:20px;display:flex;overflow:auto}#stage{touch-action:none;background:#fff;position:relative;box-shadow:0 4px 24px #0008}#stage canvas{display:block}.ov{cursor:move;white-space:pre;-webkit-user-select:none;user-select:none;border:1px dashed #0000;line-height:1.15;position:absolute}.ov:hover,.ov.sel{border-color:var(--pdf)}.ov.sel{background:#6b3a6e14}.ov .rz{background:var(--pdf);cursor:nwse-resize;border-radius:3px;width:12px;height:12px;display:none;position:absolute;bottom:-6px;right:-6px}.ov.sel .rz{display:block}.ov img{pointer-events:none;width:100%;height:100%;display:block}#sigpad{border:1px solid var(--line);touch-action:none;cursor:crosshair;background:#fff;border-radius:8px;width:100%;height:170px}.busy{z-index:200;background:#fffc;flex-direction:column;justify-content:center;align-items:center;gap:10px;font-weight:600;display:none;position:fixed;inset:0}.busy.on{display:flex}</style>  <script type="module" crossorigin src="./assets/pdf-DSDEgpPC.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-DUjHZjTj.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-xDjkPY56.js">
+  <link rel="modulepreload" crossorigin href="./assets/jszip.min-CmU_dvok.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-CAXgepMg.css">
+</head>
+<body>
+<div id="topmount"></div>
+<div class="bar" id="bar">
+  <button class="btn" id="bAdd">+ Thêm PDF</button>
+  <button class="btn" id="bImg">+ Ảnh thành trang</button>
+  <button class="btn" id="bBlank">+ Trang trắng</button>
+  <span class="sep"></span>
+  <button class="btn" id="bSelAll">Chọn tất cả</button>
+  <button class="btn" id="bL" title="Xoay trái">↺ Trái</button>
+  <button class="btn" id="bR" title="Xoay phải">↻ Phải</button>
+  <button class="btn" id="bDup">Nhân đôi</button>
+  <button class="btn" id="bDel">Xoá</button>
+  <button class="btn" id="bEdit">Chèn chữ / chữ ký</button>
+  <span class="sep"></span>
+  <button class="btn" id="bWm">Hình mờ</button>
+  <button class="btn" id="bPn">Số trang</button>
+  <button class="btn" id="bMeta">Thông tin</button>
+  <span id="chips"></span>
+  <span class="grow"></span>
+  <span id="count" style="color:var(--ink2);font-size:13px"></span>
+  <button class="btn" id="bSplit">Tách</button>
+  <button class="btn" id="bImgOut">Xuất ảnh</button>
+  <button class="btn pri" id="bSave">Lưu PDF</button>
+</div>
+<div id="main">
+  <div id="empty">
+    <h2>Công cụ PDF</h2>
+    <p>Gộp, tách, xoay, xoá, sắp xếp trang. Chèn chữ, chữ ký, hình mờ, số trang. Đổi ảnh sang PDF và PDF sang ảnh.</p>
+    <label class="dz" id="dz"><b>Thả file PDF hoặc ảnh vào đây</b><br><span style="color:var(--ink2)">hoặc bấm để chọn, chọn được nhiều file cùng lúc</span></label>
+    <div class="acts"><button class="btn pri" id="eOpen">Chọn file PDF</button><button class="btn" id="eImg">Chọn ảnh</button></div>
+  </div>
+  <div id="grid" hidden></div>
+</div>
+<input id="fPdf" type="file" accept=".pdf,application/pdf,image/png,image/jpeg,image/webp" multiple hidden>
+<input id="fImg" type="file" accept="image/*" multiple hidden>
+<input id="fOv" type="file" accept="image/*" hidden>
+<div class="busy" id="busy"><span class="spin"></span><span id="busyT">Đang xử lý…</span></div>
+
+<div class="modal" id="mWm"><div class="card"><h3>Hình mờ chữ</h3>
+  <label>Nội dung</label><input type="text" id="wmText" value="BẢN NHÁP">
+  <div class="two"><div><label>Cỡ chữ</label><input type="number" id="wmSize" value="72" min="8" max="300"></div><div><label>Độ đậm nhạt (%)</label><input type="number" id="wmOp" value="18" min="3" max="100"></div></div>
+  <div class="two"><div><label>Góc nghiêng (độ)</label><input type="number" id="wmAng" value="45" min="0" max="90"></div><div><label>Màu</label><input type="color" id="wmCol" value="#888888" style="width:100%;height:34px"></div></div>
+  <div class="hint">Áp dụng cho mọi trang khi lưu hoặc tách.</div>
+  <div class="foot"><button class="btn" data-close>Huỷ</button><button class="btn pri" id="wmOk">Áp dụng</button></div></div></div>
+<div class="modal" id="mPn"><div class="card"><h3>Đánh số trang</h3>
+  <label>Kiểu</label><select id="pnFmt"><option value="{n}">1</option><option value="Trang {n}">Trang 1</option><option value="{n}/{N}">1/10</option><option value="Trang {n}/{N}">Trang 1/10</option></select>
+  <div class="two"><div><label>Vị trí</label><select id="pnPos"><option value="bc">Dưới giữa</option><option value="br">Dưới phải</option><option value="bl">Dưới trái</option><option value="tc">Trên giữa</option><option value="tr">Trên phải</option><option value="tl">Trên trái</option></select></div><div><label>Cỡ chữ</label><input type="number" id="pnSize" value="11" min="6" max="40"></div></div>
+  <div class="two"><div><label>Bắt đầu từ số</label><input type="number" id="pnStart" value="1" min="0"></div><div><label>Bỏ qua N trang đầu</label><input type="number" id="pnSkip" value="0" min="0"></div></div>
+  <div class="foot"><button class="btn" data-close>Huỷ</button><button class="btn pri" id="pnOk">Áp dụng</button></div></div></div>
+<div class="modal" id="mMeta"><div class="card"><h3>Thông tin tài liệu</h3>
+  <label>Tiêu đề</label><input type="text" id="mdTitle"><label>Tác giả</label><input type="text" id="mdAuthor"><label>Chủ đề</label><input type="text" id="mdSubject">
+  <div class="foot"><button class="btn" data-close>Huỷ</button><button class="btn pri" id="mdOk">Áp dụng</button></div></div></div>
+<div class="modal" id="mSave"><div class="card"><h3>Lưu PDF</h3>
+  <label>Tên file</label><input type="text" id="svName" value="tai-lieu">
+  <label>Phạm vi</label><select id="svScope"><option value="all">Tất cả trang</option><option value="sel">Chỉ trang đã chọn</option></select>
+  <label>Chất lượng</label><select id="svMode"><option value="keep">Giữ nguyên (chữ vẫn chọn được)</option><option value="c1">Nén vừa (chuyển trang thành ảnh, ~150 dpi)</option><option value="c2">Nén mạnh (chuyển trang thành ảnh, ~100 dpi)</option></select>
+  <div class="hint">Chế độ nén biến mỗi trang thành ảnh JPEG nên file nhỏ hơn nhưng không còn chọn chữ được.</div>
+  <div class="foot"><button class="btn" data-close>Huỷ</button><button class="btn pri" id="svOk">Lưu</button></div></div></div>
+<div class="modal" id="mSplit"><div class="card"><h3>Tách PDF</h3>
+  <label>Cách tách</label><select id="spMode"><option value="each">Mỗi trang một file</option><option value="n">Cứ N trang một file</option><option value="rng">Theo khoảng trang</option><option value="sel">Chỉ các trang đã chọn thành một file</option></select>
+  <div id="spN" hidden><label>Số trang mỗi file</label><input type="number" id="spNv" value="5" min="1"></div>
+  <div id="spR" hidden><label>Khoảng trang (cách nhau dấu phẩy, mỗi khoảng là một file)</label><input type="text" id="spRv" placeholder="vd: 1-3, 4-6, 7-"></div>
+  <div class="hint">Nhiều file sẽ được nén vào một file .zip.</div>
+  <div class="foot"><button class="btn" data-close>Huỷ</button><button class="btn pri" id="spOk">Tách</button></div></div></div>
+<div class="modal" id="mImg"><div class="card"><h3>Xuất ảnh từ PDF</h3>
+  <div class="two"><div><label>Định dạng</label><select id="imFmt"><option value="png">PNG</option><option value="jpeg">JPG</option></select></div><div><label>Độ nét</label><select id="imDpi"><option value="1">Thường (72 dpi)</option><option value="2" selected>Nét (144 dpi)</option><option value="3">Rất nét (216 dpi)</option></select></div></div>
+  <label>Phạm vi</label><select id="imScope"><option value="all">Tất cả trang</option><option value="sel">Chỉ trang đã chọn</option></select>
+  <div class="foot"><button class="btn" data-close>Huỷ</button><button class="btn pri" id="imOk">Xuất</button></div></div></div>
+<div class="modal" id="mSig"><div class="card"><h3>Vẽ chữ ký</h3>
+  <canvas id="sigpad" width="600" height="220"></canvas>
+  <div class="two"><div><label>Màu bút</label><input type="color" id="sigCol" value="#1a237e" style="width:100%;height:34px"></div><div><label>Nét bút</label><input type="number" id="sigW" value="3" min="1" max="12"></div></div>
+  <div class="foot"><button class="btn" id="sigClear">Xoá</button><button class="btn" data-close>Huỷ</button><button class="btn pri" id="sigOk">Chèn vào trang</button></div></div></div>
+<div class="modal" id="ed"><div class="box">
+  <div class="etop"><b id="edT" style="margin-right:6px">Trang 1</b>
+    <button class="btn sm" id="edText">+ Chữ</button><button class="btn sm" id="edSig">+ Chữ ký</button><button class="btn sm" id="edImg">+ Ảnh</button>
+    <span class="sep"></span><label style="font-size:13px">Cỡ <input type="number" id="edFs" value="16" min="6" max="120" style="width:60px"></label>
+    <input type="color" id="edCol" value="#000000" title="Màu chữ"><button class="btn sm" id="edB"><b>B</b></button>
+    <button class="btn sm" id="edDel">Xoá mục chọn</button>
+    <span style="flex:1"></span><button class="btn sm" id="edPrev">‹ Trước</button><button class="btn sm" id="edNext">Sau ›</button><button class="btn sm pri" id="edDone">Xong</button></div>
+  <div class="esc"><div id="stage"></div></div></div></div>
+</body></html>
