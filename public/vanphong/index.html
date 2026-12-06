@@ -2,24 +2,135 @@
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Văn Phòng Gọn – soạn văn bản, bảng tính, trình chiếu, PDF miễn phí ngay trên trình duyệt</title>
 <meta name="description" content="Bộ công cụ văn phòng miễn phí: mở và sửa file Word, Excel, PowerPoint, làm việc với PDF. Chạy ngay trong trình duyệt, file không bị gửi đi đâu.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#1d1b17"><script src="/ttt-log.js" defer></script>
-<style>.vpg-dl{display:inline-block;margin-top:14px;border:2px solid var(--ink);border-radius:10px;padding:10px 16px;font-weight:700;color:var(--ink);text-decoration:none;font-size:15px}.vpg-dl:hover{background:var(--ink);color:#fffdf7}body{min-height:100%}.wrap{grid-template-columns:minmax(320px,5fr) 7fr;min-height:100vh;display:grid}.left{border-right:2px solid var(--ink);flex-direction:column;height:100vh;padding:44px 44px 36px;display:flex;position:sticky;top:0}.logo{align-items:center;gap:12px;font-weight:700;display:flex}.logo img{border-radius:11px}h1{letter-spacing:-1.5px;margin:34px 0 16px;font-family:Iowan Old Style,Palatino Linotype,Georgia,serif;font-size:clamp(44px,6.4vw,84px);font-weight:700;line-height:.98}h1 em{background:linear-gradient(transparent 62%,var(--gold) 62% 92%,transparent 92%);font-style:normal}.lead{color:var(--ink2);max-width:34ch;font-size:17px}.drop{border:2px dashed var(--ink);text-align:center;cursor:pointer;background:#fffdf7 repeating-linear-gradient(135deg,#0000 0 12px,#e0a52618 12px 24px) 0 0/34px 34px;border-radius:14px;margin-top:auto;padding:26px 20px;animation:2.2s linear infinite slide;position:relative}@keyframes slide{to{background-position:34px 0}}.drop b{font-size:18px;display:block}.drop span{color:var(--ink2);font-size:13.5px}.drop:hover,.drop.drop-on{background-color:#fff3d6}.note{color:var(--ink2);margin-top:14px;font-size:13px}.right{flex-direction:column;justify-content:center;padding:44px 5vw 40px;display:flex}.row{border-bottom:1px solid var(--line);grid-template-columns:78px 1fr auto;align-items:center;gap:18px;padding:26px 0;text-decoration:none;transition:padding .18s;display:grid;position:relative}.row:first-child{border-top:1px solid var(--line)}.row:hover{background:linear-gradient(90deg,var(--c) 0 6px,transparent 6px);padding-left:14px}.num{color:var(--c);font-family:Iowan Old Style,Georgia,serif;font-size:58px;font-weight:700;line-height:1}.row h2{letter-spacing:-.3px;margin:0 0 4px;font-size:26px}.row p{color:var(--ink2);max-width:52ch;margin:0}.fmt{flex-wrap:wrap;gap:6px;margin-top:9px;display:flex}.fmt i{border:1px solid var(--c);color:var(--c);border-radius:5px;padding:1px 7px;font-size:12px;font-style:normal;font-weight:600}.go{color:var(--c);font-size:30px;transition:transform .18s}.row:hover .go{transform:translate(6px)}footer{color:var(--ink2);margin-top:28px;font-size:13px}@media (max-width:860px){.wrap{grid-template-columns:1fr}.left{border-right:0;border-bottom:2px solid var(--ink);height:auto;padding:26px 20px;position:static}.right{padding:20px}.drop{margin-top:24px}.row{grid-template-columns:52px 1fr}.go{display:none}.num{font-size:40px}}</style>  <script type="module" crossorigin src="./assets/index-xNibUh1L.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#f2f5fc"><script src="/ttt-log.js" defer></script>
+<style>
+html:root{--bg:#f2f5fc;--tx:#0f1730;--tx2:#5a6684;--ln:#dfe5f3;--c1:#2f5bff;--c2:#12a36b;--c3:#f08a00;--c4:#e0364c;--mono:ui-monospace,"Cascadia Code","SFMono-Regular",Menlo,Consolas,monospace}
+html{background:#f2f5fc}
+html body{background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100vh;overflow-x:hidden;position:relative}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#2f5bff22 1.2px,transparent 1.3px);background-size:26px 26px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 25%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 25%,#000 20%,transparent 75%)}
+.sky i{position:absolute;border-radius:50%;filter:blur(80px);will-change:transform}
+.sky i:nth-child(1){width:44vw;height:44vw;left:-10vw;top:-16vw;background:#8fb0ff;opacity:.55;animation:f1 20s ease-in-out infinite alternate}
+.sky i:nth-child(2){width:36vw;height:36vw;right:-8vw;top:2vw;background:#9ff0cf;opacity:.5;animation:f2 24s ease-in-out infinite alternate}
+.sky i:nth-child(3){width:30vw;height:30vw;left:34vw;top:30vw;background:#d2b6ff;opacity:.4;animation:f3 28s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(10vw,6vw) scale(1.15)}}@keyframes f2{to{transform:translate(-8vw,8vw) scale(1.2)}}@keyframes f3{to{transform:translate(-12vw,-4vw) scale(.9)}}
+main{position:relative;z-index:1}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;height:62px;padding:0 28px;background:#f2f5fcc4;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.bar img{border-radius:10px}
+.bar b{white-space:nowrap;font-size:17px;font-weight:700}
+.bar small{font:600 11px var(--mono);letter-spacing:1.4px;color:var(--c1);border:1px solid #2f5bff44;border-radius:4px;padding:2px 7px;background:#2f5bff0d}
+.bar .sp{flex:1}
+.vpg-dl{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border-radius:10px;padding:9px 16px;font-weight:700;font-size:14px;color:#fff;text-decoration:none;background:linear-gradient(110deg,#2f5bff,#7a4dff);box-shadow:0 6px 18px #2f5bff44;transition:transform .15s,box-shadow .15s}
+.vpg-dl:hover{transform:translateY(-1px);box-shadow:0 10px 26px #2f5bff66}
+.wrapx{max-width:1080px;margin:0 auto;padding:0 28px}
+.hero{padding:56px 0 8px;text-align:center}
+.tag{display:inline-flex;gap:8px;align-items:center;font:600 12px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--tx2)}
+.tag:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c2);box-shadow:0 0 0 4px #12a36b22;animation:pl 1.8s ease-in-out infinite}
+@keyframes pl{50%{opacity:.4}}
+h1{margin:16px auto 12px;max-width:18ch;text-wrap:balance;font-size:clamp(36px,6.4vw,72px);line-height:1.04;letter-spacing:-.035em;font-weight:800;background:linear-gradient(110deg,#0f1730 30%,#2f5bff 75%,#7a4dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:58ch;margin:0 auto;color:var(--tx2);font-size:17px}
+.stage{position:relative;max-width:820px;margin:38px auto 0;perspective:1400px}
+.win{position:relative;z-index:2;border-radius:16px;background:#fff;border:1px solid var(--ln);box-shadow:0 30px 70px #1b2a6a26,0 2px 0 #fff inset;overflow:hidden;transform:rotateX(4deg);transform-origin:50% 100%;text-align:left}
+.tb{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ln);background:linear-gradient(#fbfcff,#f4f7fd)}
+.tb i{width:10px;height:10px;border-radius:50%;background:#d7deee}
+.tb i:nth-child(1){background:#ff6b6b}.tb i:nth-child(2){background:#ffc14d}.tb i:nth-child(3){background:#3ddc97}
+.tb span{margin-left:10px;font:600 12.5px var(--mono);color:var(--tx2)}
+.rb{display:flex;gap:6px;flex-wrap:wrap;padding:8px 14px;border-bottom:1px solid var(--ln);background:#fafbff}
+.rb b{font:600 12px system-ui;color:var(--tx2);padding:4px 10px;border-radius:7px}
+.rb b.on{background:#2f5bff14;color:var(--c1)}
+.rb em{width:1px;background:var(--ln);margin:2px 4px}
+.rb u{width:26px;height:24px;border-radius:6px;background:#eef2fb;display:block;text-decoration:none}
+.pg{padding:26px 34px 30px;min-height:250px;background:#fff;position:relative}
+.pg h4{margin:0 0 14px;font-size:22px;letter-spacing:-.02em;color:var(--tx);display:flex;align-items:center;gap:2px}
+.caret{display:inline-block;width:2px;height:24px;background:var(--c1);animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+.ln{height:9px;border-radius:5px;background:#e4e9f5;margin:11px 0;transform-origin:left;animation:wr 6s ease-in-out infinite}
+.ln:nth-of-type(2){width:94%}.ln:nth-of-type(3){width:88%;animation-delay:.4s}.ln:nth-of-type(4){width:96%;animation-delay:.8s}.ln:nth-of-type(5){width:62%;animation-delay:1.2s}
+@keyframes wr{0%{transform:scaleX(0)}25%,85%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.tbl{display:grid;grid-template-columns:repeat(4,1fr);margin-top:18px;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.tbl i{height:26px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln);background:#fff}
+.tbl i:nth-child(-n+4){background:#eaf0ff}
+.tbl i:nth-child(4n){border-right:0}.tbl i:nth-last-child(-n+4){border-bottom:0}
+.tbl i:nth-child(6){background:#dff7ec;box-shadow:inset 0 0 0 1.5px var(--c2)}
+.fl{position:absolute;z-index:3;border-radius:12px;background:#fff;border:1px solid var(--ln);box-shadow:0 18px 40px #1b2a6a26;padding:10px 14px;font:700 13px var(--mono);display:flex;align-items:center;gap:8px;animation:fy 6s ease-in-out infinite alternate}
+.fl:before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.fl.a{left:-70px;top:90px;color:var(--c2);--c:var(--c2)}
+.fl.b{right:-60px;top:46px;color:var(--c3);--c:var(--c3);animation-delay:1.4s}
+.fl.c{right:-34px;bottom:46px;color:var(--c4);--c:var(--c4);animation-delay:2.6s}
+@keyframes fy{to{transform:translateY(-14px)}}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:64px 0 10px}
+.row{--mx:50%;--my:0%;position:relative;display:flex;flex-direction:column;gap:10px;padding:14px 14px 18px;border-radius:18px;text-decoration:none;color:var(--tx);background:#fffc;border:1px solid var(--ln);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.row:before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx) var(--my),color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.row:hover,.row:focus-visible{transform:translateY(-6px);border-color:color-mix(in srgb,var(--c) 60%,#fff);box-shadow:0 20px 40px color-mix(in srgb,var(--c) 22%,transparent);outline:0}
+.row:hover:before{opacity:1}
+.row>*{position:relative}
+.th{display:block;aspect-ratio:4/3;border-radius:11px;overflow:hidden;background:#f4f7fd;border:1px solid var(--ln)}
+.th svg{display:block;width:100%;height:100%}
+.row h3{margin:4px 0 0;font-size:19px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.row h3:before{content:"";width:9px;height:9px;border-radius:3px;background:var(--c)}
+.row p{margin:0;color:var(--tx2);font-size:13.5px;line-height:1.5}
+.fmt{margin-top:auto;font:600 11.5px var(--mono);color:var(--c);letter-spacing:.3px}
+.row .go{position:absolute;right:16px;bottom:14px;font-size:18px;color:var(--c);transition:transform .2s}
+.row:hover .go{transform:translate(4px,-4px)}
+.open{padding:34px 0 10px}
+.drop{position:relative;display:flex;align-items:center;gap:22px;padding:28px 30px;border-radius:20px;cursor:pointer;background:#ffffffcc;border:1px solid var(--ln);overflow:hidden;transition:background .2s}
+.drop:before{content:"";position:absolute;inset:0;border-radius:20px;padding:1.5px;background:conic-gradient(from var(--a,0deg),#2f5bff,#12a36b,#7a4dff,#2f5bff);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite;opacity:.8}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spin{to{--a:360deg}}
+.drop:hover,.drop.drop-on{background:#eef3ff}
+.drop .ic{flex:none;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#2f5bff14;box-shadow:0 0 0 8px #2f5bff0b;position:relative}
+.drop .ic svg{width:28px;height:28px;stroke:var(--c1);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drop b{display:block;font-size:20px;font-weight:700;position:relative;color:var(--tx)}
+.drop .tx2{display:block;color:var(--tx2);font-size:14px;position:relative}
+.drop .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:relative}
+.drop .chips i{font:600 12px var(--mono);font-style:normal;border-radius:6px;padding:2px 9px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 9%,#fff)}
+.note{color:var(--tx2);font-size:13px;margin:14px 2px 0}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;color:var(--tx2);font-size:13.5px;padding:34px 0 10px}
+.facts span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c2);margin-right:9px;vertical-align:1px}
+footer{color:#7a86a3;font-size:13px;padding:20px 0 46px;text-align:center}
+@media (max-width:1000px){.fl{display:none}}
+@media (max-width:900px){.tl{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){
+ .bar{padding:0 14px;height:56px;gap:8px}.bar small{display:none}.bar b{font-size:16px}.bar img{width:30px;height:30px}
+ .vpg-dl{padding:7px 12px;font-size:12.5px}
+ .wrapx{padding:0 14px}.hero{padding:36px 0 4px}.lead{font-size:15.5px}
+ .stage{margin-top:26px}.win{transform:none}.pg{padding:18px 18px 20px;min-height:0}.pg h4{font-size:18px}.rb u{display:none}
+ .tl{gap:10px;padding-top:34px}.row{padding:10px 10px 14px;border-radius:15px}.row h3{font-size:16px}.row p{font-size:12.5px}.row .go{display:none}
+ .drop{padding:20px 16px;gap:14px;flex-wrap:wrap}.drop .ic{width:50px;height:50px}.drop b{font-size:17px}
+}
+
+html:root .scn{display:flex;align-items:center;gap:18px;margin:18px 0 6px;padding:18px 22px;border-radius:18px;background:linear-gradient(110deg,#fff,#eef3ff);border:1px solid #dfe5f3;text-decoration:none;color:#0f1730;box-shadow:0 10px 30px #2f5bff12;transition:transform .15s,box-shadow .15s}
+html:root .scn:hover{transform:translateY(-2px);box-shadow:0 16px 38px #2f5bff26}
+html:root .scn .si{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#2f5bff;color:#fff}
+html:root .scn .si svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html:root .scn b{display:block;font-size:17px}
+html:root .scn em{display:block;font-style:normal;color:#5a6684;font-size:14px;margin-top:2px}
+html:root .scn .sg{margin-left:auto;font-weight:700;color:#2f5bff;white-space:nowrap}
+@media (max-width:600px){html:root .scn{padding:14px;gap:12px}html:root .scn .sg{display:none}html:root .scn em{font-size:13px}}
+</style>
+  <script type="module" crossorigin src="./assets/index-xNibUh1L.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/common-xDjkPY56.js">
   <link rel="stylesheet" crossorigin href="./assets/common-CAXgepMg.css">
 </head>
-<body><div class="wrap">
-<section class="left">
-  <div class="logo"><img src="/favicon.svg" width="40" height="40" alt=""><span>ORVANE</span></div>
-  <h1>Văn Phòng <em>Gọn</em></h1>
-  <p class="lead">Mở, sửa và lưu file Word, Excel, PowerPoint. Làm việc với PDF. Miễn phí, chạy ngay trong trình duyệt.</p>
-  <label class="drop" id="drop"><b>Thả file vào đây</b><span>hoặc bấm để chọn. Tự mở đúng công cụ theo loại file.</span><input id="fi" type="file" hidden accept=".docx,.txt,.html,.htm,.md,.xlsx,.xls,.csv,.tsv,.ods,.pptx,.pdf,.png,.jpg,.jpeg,.webp"></label>
-  <p class="note">File xử lý ngay trên máy bạn, không tải lên máy chủ nào.</p>
-  <a class="vpg-dl" href="./download.html">Tải bản cho Windows (.exe)</a>
-</section>
-<section class="right">
-  <a class="row" href="./docs.html" style="--c:var(--docs)"><div class="num">01</div><div><h2>Văn bản</h2><p>Soạn thảo có định dạng, bảng, hình ảnh, danh sách. Mở file Word và lưu lại thành Word hoặc PDF.</p><div class="fmt"><i>.docx</i><i>.html</i><i>.txt</i><i>.pdf</i></div></div><div class="go">→</div></a>
-  <a class="row" href="./sheets.html" style="--c:var(--sheets)"><div class="num">02</div><div><h2>Bảng tính</h2><p>Công thức, định dạng, lọc, sắp xếp, biểu đồ. Mở file Excel và CSV, lưu lại bất cứ lúc nào.</p><div class="fmt"><i>.xlsx</i><i>.csv</i><i>.tsv</i></div></div><div class="go">→</div></a>
-  <a class="row" href="./slides.html" style="--c:var(--slides)"><div class="num">03</div><div><h2>Trình chiếu</h2><p>Dựng slide với chữ, hình, ảnh, nền. Trình chiếu toàn màn hình, xuất PowerPoint hoặc PDF.</p><div class="fmt"><i>.pptx</i><i>.pdf</i><i>.png</i></div></div><div class="go">→</div></a>
-  <a class="row" href="./pdf.html" style="--c:var(--pdf)"><div class="num">04</div><div><h2>Công cụ PDF</h2><p>Gộp, tách, xoay, xoá, sắp xếp trang. Chèn chữ, chữ ký, hình mờ, số trang. Đổi ảnh sang PDF và ngược lại.</p><div class="fmt"><i>gộp</i><i>tách</i><i>ký</i><i>ảnh ⇄ PDF</i></div></div><div class="go">→</div></a>
-  <footer>Một sản phẩm của ORVANE · orvane.vn</footer>
-</section></div></body></html>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="bar"><img src="/favicon.svg" width="34" height="34" alt=""><b>Văn Phòng Gọn</b><small>ORVANE</small><span class="sp"></span><a class="vpg-dl" href="./download.html">Tải bản Windows (.exe)</a></header>
+<main><div class="wrapx">
+<section class="hero"><span class="tag">Word · Excel · PowerPoint · PDF</span><h1>Văn phòng của bạn, gọn trong một tab</h1><p class="lead">Mở, sửa, lưu file Word, Excel, PowerPoint và PDF ngay trên máy bạn. Không đăng ký, không tải file lên máy chủ.</p>
+<div class="stage" aria-hidden="true">
+<div class="fl a">.xlsx</div><div class="fl b">.pptx</div><div class="fl c">.pdf</div>
+<div class="win"><div class="tb"><i></i><i></i><i></i><span>Bao-cao-quy-4.docx</span></div>
+<div class="rb"><b class="on">Tệp</b><b>Sửa</b><b>Chèn</b><b>Định dạng</b><b>Bảng</b><em></em><u></u><u></u><u></u><u></u></div>
+<div class="pg"><h4>Báo cáo kết quả quý 4<span class="caret"></span></h4><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+<div class="tbl"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+</div></section>
+<nav class="tl"><a class="row" href="./docs.html" style="--c:var(--c1)"><span class="th"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#eef3ff"/><rect x="38" y="12" width="84" height="120" rx="3" fill="#fff" stroke="#dfe5f3"/><rect x="48" y="24" width="40" height="6" rx="2" fill="#2f5bff"/><g fill="#d5dcee"><rect x="48" y="40" width="64" height="3" rx="1.5"/><rect x="48" y="48" width="64" height="3" rx="1.5"/><rect x="48" y="56" width="52" height="3" rx="1.5"/><rect x="48" y="68" width="64" height="3" rx="1.5"/><rect x="48" y="76" width="60" height="3" rx="1.5"/><rect x="48" y="84" width="64" height="3" rx="1.5"/></g></svg></span><h3>Văn bản</h3><p>Soạn thảo, chèn bảng, hình ảnh. Mở Word, lưu Word hoặc PDF.</p><span class="fmt">.docx .html .txt .pdf</span><span class="go">↗</span></a><a class="row" href="./sheets.html" style="--c:var(--c2)"><span class="th"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#fff"/><rect x="12" y="13" width="136" height="17" fill="#e3f7ee" stroke="#dfe5f3"/><rect x="12" y="30" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="46" y="30" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="80" y="30" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="114" y="30" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="12" y="47" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="46" y="47" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="80" y="47" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="114" y="47" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="12" y="64" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="46" y="64" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="80" y="64" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="114" y="64" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="12" y="81" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="46" y="81" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="80" y="81" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="114" y="81" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="12" y="98" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="46" y="98" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="80" y="98" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><rect x="114" y="98" width="34" height="17" fill="#fff" stroke="#dfe5f3"/><g fill="#12a36b"><rect x="16" y="19" width="22" height="5" rx="1.5"/><rect x="50" y="19" width="22" height="5" rx="1.5"/><rect x="84" y="19" width="22" height="5" rx="1.5"/><rect x="118" y="19" width="22" height="5" rx="1.5"/></g><rect x="46" y="47" width="34" height="17" fill="#e3f7ee" stroke="#12a36b" stroke-width="1.5"/></svg></span><h3>Bảng tính</h3><p>Công thức, lọc, sắp xếp, biểu đồ. Mở Excel và CSV.</p><span class="fmt">.xlsx .csv .tsv</span><span class="go">↗</span></a><a class="row" href="./slides.html" style="--c:var(--c3)"><span class="th"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#fff4e5"/><rect x="26" y="16" width="108" height="66" rx="4" fill="#fff" stroke="#f1dcc0"/><rect x="38" y="30" width="56" height="8" rx="2" fill="#f08a00"/><g fill="#e6d8c4"><rect x="38" y="46" width="70" height="3" rx="1.5"/><rect x="38" y="54" width="52" height="3" rx="1.5"/></g><rect x="100" y="58" width="24" height="16" rx="2" fill="#ffe0b3"/><g fill="#fff" stroke="#f1dcc0"><rect x="40" y="92" width="24" height="15" rx="2"/><rect x="68" y="92" width="24" height="15" rx="2"/><rect x="96" y="92" width="24" height="15" rx="2"/></g></svg></span><h3>Trình chiếu</h3><p>Dựng slide, trình chiếu toàn màn hình, xuất PowerPoint hoặc PDF.</p><span class="fmt">.pptx .pdf .png</span><span class="go">↗</span></a><a class="row" href="./pdf.html" style="--c:var(--c4)"><span class="th"><svg viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice"><rect width="160" height="120" fill="#ffeef0"/><rect x="24" y="12" width="52" height="70" rx="3" fill="#fff" stroke="#f0d3d7"/><rect x="84" y="24" width="52" height="70" rx="3" fill="#fff" stroke="#f0d3d7"/><rect x="24" y="12" width="52" height="9" fill="#e0364c"/><g fill="#e7d3d6"><rect x="31" y="30" width="38" height="3" rx="1.5"/><rect x="31" y="38" width="38" height="3" rx="1.5"/><rect x="31" y="46" width="28" height="3" rx="1.5"/><rect x="91" y="42" width="38" height="3" rx="1.5"/><rect x="91" y="50" width="30" height="3" rx="1.5"/></g><path d="M98 82q8-14 14 0t12-6" fill="none" stroke="#e0364c" stroke-width="2" stroke-linecap="round"/></svg></span><h3>Công cụ PDF</h3><p>Gộp, tách, xoay, ký, chèn chữ và hình mờ. Ảnh sang PDF.</p><span class="fmt">gộp · tách · ký · ảnh⇄pdf</span><span class="go">↗</span></a></nav><a class="scn" href="./scan.html"><span class="si"><svg viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg></span><span><b>Quét tài liệu bằng điện thoại</b><em>Chụp giấy tờ, tự cắt viền và làm phẳng, gộp nhiều trang thành một file PDF.</em></span><span class="sg">Quét ngay →</span></a><a class="scn" href="./convert.html"><span class="si" style="background:#12a36b"><svg viewBox="0 0 24 24"><path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/></svg></span><span><b>Chuyển đổi định dạng file</b><em>Word, Excel, PowerPoint, PDF, ảnh, CSV: đổi qua lại, chạy ngay trên máy bạn.</em></span><span class="sg" style="color:#12a36b">Chuyển đổi →</span></a>
+<div class="open">
+<label class="drop" id="drop"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5L12 5l4.5 4.5M5 19h14"/></svg></span><span style="position:relative"><b>Thả file vào đây hoặc bấm để chọn từ máy</b><span class="tx2">Tự nhận diện loại file và mở đúng công cụ.</span><span class="chips"><i style="--c:var(--c1)">.docx</i><i style="--c:var(--c2)">.xlsx</i><i style="--c:var(--c2)">.csv</i><i style="--c:var(--c3)">.pptx</i><i style="--c:var(--c4)">.pdf</i><i style="--c:#5a6684">.png .jpg</i></span></span><input id="fi" type="file" hidden accept=".docx,.txt,.html,.htm,.md,.xlsx,.xls,.csv,.tsv,.ods,.pptx,.pdf,.png,.jpg,.jpeg,.webp"></label>
+<p class="note">File xử lý ngay trên máy bạn, không tải lên máy chủ nào.</p>
+</div>
+<div class="facts"><span>Miễn phí, không cần tài khoản</span><span>Mở và lưu file Word, Excel, PowerPoint</span><span>Có bản cài riêng cho Windows, chạy không cần mạng</span></div>
+<footer>Một sản phẩm của ORVANE · orvane.vn</footer>
+</div></main>
+<script>document.querySelectorAll('.row').forEach(function(a){a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-r.left)+'px');a.style.setProperty('--my',(e.clientY-r.top)+'px')})})</script>
+<script src="./install.js" defer></script></body></html>

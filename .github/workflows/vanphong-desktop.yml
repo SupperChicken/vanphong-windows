@@ -24,7 +24,7 @@ jobs:
       - name: Cài thử (im lặng) và kiểm tra lối tắt, liên kết file
         shell: pwsh
         run: |
-          $p = Start-Process dist\VanPhongGon-Setup-1.0.0.exe -ArgumentList '/S','/D=C:\VPG' -Wait -PassThru
+          $p = Start-Process dist\VanPhongGon-Setup-1.1.0.exe -ArgumentList '/S','/D=C:\VPG' -Wait -PassThru
           "installer exit=$($p.ExitCode)"
           Get-ChildItem C:\VPG | Select-Object -First 12 | Format-Table Name
           if (!(Test-Path C:\VPG\VanPhongGon.exe)) { throw "thiếu VanPhongGon.exe" }
@@ -89,7 +89,7 @@ jobs:
         shell: pwsh
         run: |
           $f = (Resolve-Path tests\fixtures\mau.docx).Path
-          $p = Start-Process dist\VanPhongGon-Portable-1.0.0.exe -ArgumentList "`"$f`"" -PassThru; Start-Sleep 15
+          $p = Start-Process dist\VanPhongGon-Portable-1.1.0.exe -ArgumentList "`"$f`"" -PassThru; Start-Sleep 15
           "portable chạy: $(-not $p.HasExited)"; Get-Process | ? { $_.ProcessName -like 'VanPhong*' } | Format-Table ProcessName,Id
           if (-not (Get-Process | ? { $_.ProcessName -like 'VanPhong*' })) { throw "portable không chạy" }
           Get-Process | ? { $_.ProcessName -like 'VanPhong*' } | Stop-Process -Force
@@ -98,4 +98,4 @@ jobs:
         shell: pwsh
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
-          gh release create v1.0.0 dist\VanPhongGon-Setup-1.0.0.exe dist\VanPhongGon-Portable-1.0.0.exe dist\SHA256SUMS.txt --repo ${{ github.repository }} --title "Văn Phòng Gọn 1.0.0 cho Windows" --notes-file RELEASE_NOTES.md
+          gh release create v1.1.0 dist\VanPhongGon-Setup-1.1.0.exe dist\VanPhongGon-Portable-1.1.0.exe dist\SHA256SUMS.txt --repo ${{ github.repository }} --title "Văn Phòng Gọn 1.1.0 cho Windows" --notes-file RELEASE_NOTES.md
