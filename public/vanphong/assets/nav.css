@@ -1,0 +1,12 @@
+.vpg-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:16px;height:54px;padding:0 14px;background:#f2f5fcea;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #dfe5f3;color:#0f1730;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.vpg-top .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;color:#0f1730;text-decoration:none;white-space:nowrap}
+.vpg-top .brand img{border-radius:9px}
+.vpg-top .tools{flex:1 1 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.vpg-top .tools::-webkit-scrollbar{display:none}
+.vpg-top .tools a{color:#5a6684;border-radius:9px;padding:6px 12px;font-size:14px;text-decoration:none;white-space:nowrap}
+.vpg-top .tools a:hover{color:#0f1730;background:#e4ebf9}
+.vpg-top .tools a.on{background:#2f5bff;color:#fff;font-weight:700}
+.vpg-top .top-slot{flex:none;display:flex;align-items:center;gap:8px;margin-left:auto}
+.vpg-top .btn{border:1px solid #dfe5f3;background:#fff;color:#0f1730;border-radius:9px;padding:6px 12px;font-size:14px;cursor:pointer}
+.vpg-top .btn.pri{background:#2f5bff;border-color:#2f5bff;color:#fff;font-weight:600}
+@media(max-width:760px){.vpg-top{gap:8px;padding:0 8px}.vpg-top .brand span{display:none}.vpg-top .tools a{padding:6px 8px}}

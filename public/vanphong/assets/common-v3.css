@@ -20,3 +20,10 @@ html:root #paper{box-shadow:0 10px 40px #1b2a6a22}
 html:root .menu{border-color:#dfe5f3;box-shadow:0 14px 40px #1b2a6a2e}
 html:root #stat{background:#0f1730d9}
 @media(max-width:760px){html:root .top{gap:8px;padding:0 8px;overflow-x:auto}html:root .brand b,html:root .brand span{display:none}html:root .tools a{white-space:nowrap;padding:6px 8px}}
+html:root .tools{min-width:0;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+html:root .tools::-webkit-scrollbar{display:none}
+html:root .tools a{white-space:nowrap;padding:6px 10px}
+html:root .name-in{width:170px}
+html:root .tools{flex:1 1 0}
+html:root .top-slot{flex:none;margin-left:0}
+html:root .top{overflow:visible}
