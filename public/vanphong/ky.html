@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ký tên và đóng dấu lên PDF – Văn Phòng Gọn</title>
+<meta name="description" content="Mở file PDF, vẽ chữ ký hoặc tải ảnh chữ ký, con dấu, đặt đúng chỗ rồi lưu lại. Chạy ngay trên máy bạn, file không gửi đi đâu.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#f2f5fc"><script src="/ttt-log.js" defer></script>
+<style>
+:root{--bg:#f2f5fc;--tx:#0f1730;--tx2:#5a6684;--ln:#dfe5f3;--c1:#2f5bff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.bar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;height:56px;padding:0 14px;background:#f2f5fcea;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.bar a.back{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;color:var(--tx);text-decoration:none;font-size:20px}.bar img{border-radius:8px}.bar b{font-size:16.5px}.bar .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ln);background:#fff;color:var(--tx);border-radius:12px;padding:10px 16px;font:700 14.5px system-ui;cursor:pointer}
+.btn.pri{border:0;color:#fff;background:linear-gradient(110deg,#2f5bff,#7a4dff);box-shadow:0 8px 20px #2f5bff44}.btn[disabled]{opacity:.5;pointer-events:none}
+.wrap{max-width:1100px;margin:0 auto;padding:18px 16px 80px}
+h1{margin:4px 0 6px;font-size:clamp(24px,5vw,36px);letter-spacing:-.03em}.lead{color:var(--tx2);margin:0 0 16px;max-width:62ch}
+.drop{display:block;border:2px dashed #b7c4ee;border-radius:18px;background:#fff;padding:40px 18px;text-align:center;cursor:pointer}.drop.on,.drop:hover{border-color:var(--c1);background:#f4f7ff}.drop b{display:block;font-size:17px}.drop span{color:var(--tx2);font-size:13.5px}
+.ed{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}
+.side{position:sticky;top:70px;background:#fff;border:1px solid var(--ln);border-radius:16px;padding:14px;display:grid;gap:10px;max-height:calc(100vh - 90px);overflow:auto}
+.side h3{margin:0;font-size:14px}.side p{margin:0;color:var(--tx2);font-size:12.5px}
+.assets{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.asset{border:2px solid var(--ln);border-radius:10px;background:repeating-conic-gradient(#f0f2f8 0 25%,#fff 0 50%) 0 0/14px 14px;height:70px;display:grid;place-items:center;cursor:pointer;position:relative}
+.asset.on{border-color:var(--c1)}.asset img{max-width:90%;max-height:90%}.asset button{position:absolute;right:2px;top:2px;border:0;background:#fff;border-radius:50%;width:20px;height:20px;cursor:pointer;line-height:1}
+.pad{border:1px solid var(--ln);border-radius:10px;background:#fff;touch-action:none;width:100%;height:120px;display:block}
+.pages{display:grid;gap:14px;justify-items:center}
+.pg{position:relative;width:100%;max-width:820px;box-shadow:0 8px 28px #1b2a6a2a;background:#fff;cursor:crosshair}.pg>img{display:block;width:100%;user-select:none;-webkit-user-drag:none}
+.pg .no{position:absolute;left:8px;top:8px;background:#0f1730;color:#fff;font:700 11px ui-monospace,monospace;border-radius:6px;padding:2px 8px}
+.it{position:absolute;border:1.5px dashed #2f5bff;touch-action:none;cursor:move}.it img{width:100%;height:100%;display:block;pointer-events:none}
+.it .rs{position:absolute;right:-8px;bottom:-8px;width:18px;height:18px;border-radius:50%;background:#2f5bff;border:2px solid #fff;cursor:nwse-resize}
+.it .dl{position:absolute;right:-8px;top:-10px;width:20px;height:20px;border-radius:50%;background:#e0364c;color:#fff;border:2px solid #fff;font:700 12px/16px system-ui;text-align:center;cursor:pointer}
+.tip{background:#2f5bff12;border:1px solid #2f5bff33;color:#27408f;border-radius:10px;padding:8px 10px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f1730;color:#fff;padding:10px 16px;border-radius:10px;z-index:60;display:none}.toast.on{display:block}
+@media(max-width:860px){.ed{grid-template-columns:1fr}.side{position:static;max-height:none}}
+</style></head><body>
+<header class="bar"><a class="back" href="./index.html" aria-label="Về trang chính">←</a><img src="/favicon.svg" width="28" height="28" alt=""><b>Ký tên, đóng dấu PDF</b><span class="sp"></span><button class="btn pri" id="bSave" hidden>Lưu PDF đã ký</button></header>
+<div class="wrap">
+<div id="s1"><h1>Ký tên và đóng dấu lên PDF</h1><p class="lead">Mở file PDF, vẽ chữ ký hoặc tải ảnh chữ ký, con dấu, đặt đúng chỗ rồi lưu lại. Chạy ngay trên máy bạn, file không gửi đi đâu.</p>
+<label class="drop" id="drop" for="fi"><b>Thả file PDF vào đây hoặc bấm để chọn</b><span>Chữ ký và dấu được lưu ngay trong trình duyệt này để dùng lại</span></label><input id="fi" type="file" accept="application/pdf,.pdf" hidden></div>
+<div id="s2" class="ed" hidden>
+<aside class="side">
+ <h3>1. Chữ ký, con dấu</h3>
+ <div class="assets" id="assets"></div>
+ <label class="btn" for="ai" style="font-size:13.5px">Tải ảnh chữ ký / con dấu</label><input id="ai" type="file" accept="image/*" hidden>
+ <label style="font-size:12.5px;color:var(--tx2);display:flex;gap:6px;align-items:center"><input type="checkbox" id="cb" checked> Xóa nền trắng của ảnh</label>
+ <h3>Hoặc vẽ chữ ký</h3>
+ <canvas class="pad" id="pad" width="520" height="240"></canvas>
+ <div style="display:flex;gap:8px"><button class="btn" id="pClr" style="flex:1;font-size:13px">Xóa nét</button><button class="btn pri" id="pAdd" style="flex:1;font-size:13px">Dùng chữ ký này</button></div>
+ <div class="tip" id="tip">Chọn một chữ ký hoặc con dấu ở trên, rồi bấm vào trang để đặt. Kéo để di chuyển, kéo chấm xanh để đổi cỡ.</div>
+ <button class="btn" id="bAll" style="font-size:13px">Đặt dấu lên tất cả các trang</button>
+</aside>
+<div class="pages" id="pages"></div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="./assets/ky.js"></script>
+<script>
+(function(){
+var K=window.__ky,$=function(s){return document.querySelector(s)},buf=null,name='',items=[],cur=null,pgs=[],assets=[];
+function toast(t){var e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove('on')},3000)}
+/* tài sản lưu cục bộ */
+function loadA(){try{assets=JSON.parse(localStorage.getItem('vpg-ky-assets')||'[]')}catch(e){assets=[]}}
+function saveA(){try{localStorage.setItem('vpg-ky-assets',JSON.stringify(assets.slice(-8)))}catch(e){toast('Không lưu được thêm, bộ nhớ trình duyệt đầy.')}}
+function drawA(){var g=$('#assets');g.innerHTML='';assets.forEach(function(a,i){var d=document.createElement('div');d.className='asset'+(cur===i?' on':'');d.innerHTML='<img src="'+a+'" alt="">'+'<button aria-label="Xóa">×</button>';d.onclick=function(){cur=cur===i?null:i;drawA();$('#tip').textContent=cur===null?'Chọn một chữ ký hoặc con dấu, rồi bấm vào trang để đặt.':'Bấm vào chỗ muốn đặt trên trang.'};d.querySelector('button').onclick=function(e){e.stopPropagation();assets.splice(i,1);if(cur===i)cur=null;saveA();drawA()};g.appendChild(d)})}
+function addAsset(u){assets.push(u);cur=assets.length-1;saveA();drawA();$('#tip').textContent='Bấm vào chỗ muốn đặt trên trang.'}
+loadA();
+async function open(f){if(!f)return;buf=await f.arrayBuffer();name=f.name.replace(/\.pdf$/i,'');
+ try{pgs=await K.openPdf(buf)}catch(e){toast('Không mở được file PDF này (có thể đang đặt mật khẩu).');return}
+ $('#s1').hidden=true;$('#s2').hidden=false;$('#bSave').hidden=false;drawP();drawA()}
+function drawP(){var P=$('#pages');P.innerHTML='';pgs.forEach(function(p,i){var d=document.createElement('div');d.className='pg';d.dataset.i=i;d.innerHTML='<img src="'+p.url+'" alt="Trang '+(i+1)+'"><span class="no">'+(i+1)+'/'+pgs.length+'</span>';
+ d.addEventListener('pointerdown',function(e){if(e.target.closest('.it'))return;if(cur===null){return}var r=d.getBoundingClientRect(),w=.22,im=new Image();im.onload=function(){var h=w*(p.w/p.h)*(im.height/im.width)*(p.h/p.w)*(p.w/p.h);var it={page:i,src:assets[cur],w:w,h:w*im.height/im.width*(p.w/p.h),x:Math.max(0,Math.min(1-w,(e.clientX-r.left)/r.width-w/2)),y:0};it.y=Math.max(0,Math.min(1-it.h,(e.clientY-r.top)/r.height-it.h/2));items.push(it);drawI()};im.src=assets[cur]});
+ P.appendChild(d)});drawI()}
+function drawI(){document.querySelectorAll('.pg .it').forEach(function(e){e.remove()});items.forEach(function(it){var pg=document.querySelector('.pg[data-i="'+it.page+'"]'),p=pgs[it.page],ar=p.w/p.h;if(!pg)return;
+ var e=document.createElement('div');e.className='it';e.style.cssText='left:'+it.x*100+'%;top:'+it.y*100+'%;width:'+it.w*100+'%;height:'+it.h*100+'%';e.innerHTML='<img src="'+it.src+'" alt=""><span class="rs"></span><span class="dl">×</span>';
+ e.querySelector('.dl').onclick=function(ev){ev.stopPropagation();items.splice(items.indexOf(it),1);drawI()};
+ e.addEventListener('pointerdown',function(ev){if(ev.target.classList.contains('dl'))return;var rs=ev.target.classList.contains('rs'),r=pg.getBoundingClientRect(),sx=ev.clientX,sy=ev.clientY,o={x:it.x,y:it.y,w:it.w,h:it.h};e.setPointerCapture(ev.pointerId);ev.preventDefault();ev.stopPropagation();
+  var mv=function(m){var dx=(m.clientX-sx)/r.width,dy=(m.clientY-sy)/r.height;if(rs){var nw=Math.max(.04,Math.min(1-o.x,o.w+dx));it.h=o.h*nw/o.w;it.w=nw}else{it.x=Math.max(0,Math.min(1-it.w,o.x+dx));it.y=Math.max(0,Math.min(1-it.h,o.y+dy))}
+   e.style.left=it.x*100+'%';e.style.top=it.y*100+'%';e.style.width=it.w*100+'%';e.style.height=it.h*100+'%'};
+  var up=function(){e.removeEventListener('pointermove',mv);e.removeEventListener('pointerup',up)};e.addEventListener('pointermove',mv);e.addEventListener('pointerup',up)});
+ pg.appendChild(e)})}
+$('#fi').onchange=function(e){open(e.target.files[0]);e.target.value=''};
+var d=$('#drop');['dragover','dragenter'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add('on')})});['dragleave','drop'].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.remove('on')})});
+d.addEventListener('drop',function(e){if(e.dataTransfer.files.length)open(e.dataTransfer.files[0])});
+$('#ai').onchange=function(e){var f=e.target.files[0];e.target.value='';if(!f)return;var im=new Image();im.onload=function(){addAsset($('#cb').checked?K.clearBg(im,200):(function(){var c=document.createElement('canvas'),s=Math.min(1,900/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/png')})())};im.src=URL.createObjectURL(f)};
+/* vẽ chữ ký */
+(function(){var c=$('#pad'),x=c.getContext('2d'),dr=false,has=false;x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.strokeStyle='#10204f';
+ function pt(e){var r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}
+ c.addEventListener('pointerdown',function(e){dr=true;has=true;c.setPointerCapture(e.pointerId);var p=pt(e);x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+.1,p[1]);x.stroke();e.preventDefault()});
+ c.addEventListener('pointermove',function(e){if(!dr)return;var p=pt(e);x.lineTo(p[0],p[1]);x.stroke()});['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){dr=false})});
+ $('#pClr').onclick=function(){x.clearRect(0,0,c.width,c.height);has=false};
+ $('#pAdd').onclick=function(){if(!has){toast('Hãy vẽ chữ ký trước.');return}var im=new Image();im.onload=function(){addAsset(K.clearBg(im,250));x.clearRect(0,0,c.width,c.height);has=false};var t=document.createElement('canvas');t.width=c.width;t.height=c.height;var tx=t.getContext('2d');tx.fillStyle='#fff';tx.fillRect(0,0,t.width,t.height);tx.drawImage(c,0,0);im.src=t.toDataURL('image/png')}})();
+$('#bAll').onclick=function(){if(cur===null){toast('Chọn một con dấu trước.');return}var im=new Image();im.onload=function(){var w=.12,h=w*im.height/im.width*(pgs[0].w/pgs[0].h);pgs.forEach(function(p,i){var hh=w*im.height/im.width*(p.w/p.h);items.push({page:i,src:assets[cur],w:w,h:hh,x:1-w-.05,y:Math.max(0,1-hh-.05)})});drawI()};im.src=assets[cur]};
+$('#bSave').onclick=async function(){if(!items.length){toast('Chưa đặt chữ ký hoặc con dấu nào.');return}this.disabled=true;try{var b=await K.exportPdf(buf,items),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'-da-ky.pdf';a.click();toast('Đã lưu '+name+'-da-ky.pdf')}catch(e){console.error(e);toast('Chưa lưu được, thử lại giúp mình.')}this.disabled=false};
+window.__kyUI={open:open,items:function(){return items},addAsset:addAsset};
+})();
+</script>
+<script src="./install.js" defer></script>
+</body></html>

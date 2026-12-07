@@ -21,7 +21,8 @@
     { "name": "Công cụ PDF", "url": "./pdf.html" },
     { "name": "Quét tài liệu", "url": "./scan.html" },
     { "name": "Chuyển đổi định dạng", "url": "./convert.html" },
-    { "name": "Văn bản hành chính", "url": "./mau.html" }
+    { "name": "Văn bản hành chính", "url": "./mau.html" },
+    { "name": "Ký tên, đóng dấu PDF", "url": "./ky.html" }
   ],
   "file_handlers": [
     { "action": "./index.html", "accept": {
