@@ -20,7 +20,8 @@
     { "name": "Trình chiếu", "url": "./slides.html" },
     { "name": "Công cụ PDF", "url": "./pdf.html" },
     { "name": "Quét tài liệu", "url": "./scan.html" },
-    { "name": "Chuyển đổi định dạng", "url": "./convert.html" }
+    { "name": "Chuyển đổi định dạng", "url": "./convert.html" },
+    { "name": "Văn bản hành chính", "url": "./mau.html" }
   ],
   "file_handlers": [
     { "action": "./index.html", "accept": {
