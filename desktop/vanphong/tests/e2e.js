@@ -6,7 +6,7 @@ fs.mkdirSync(SHOTS, { recursive: true }); fs.mkdirSync(SAVE, { recursive: true }
 const results = []; let failed = 0;
 const rec = (name, ok, info = '') => { results.push({ name, ok, info }); if (!ok) failed++; console.log((ok ? 'PASS ' : 'FAIL ') + name + (info ? ' — ' + info : '')); };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const launch = args => _electron.launch({ executablePath: EXE, args, env: { ...process.env, VPG_TEST_SAVE_DIR: SAVE } });
+const launch = (args, env) => _electron.launch({ executablePath: EXE, args, env: { ...process.env, VPG_TEST_SAVE_DIR: SAVE, ...env } });
 const pageOf = (app, f) => app.windows().find(w => w.url().includes('/' + f));
 async function waitWin(app, f, ms = 20000) { const t = Date.now(); while (Date.now() - t < ms) { const w = pageOf(app, f); if (w) { await w.waitForLoadState('load').catch(() => {}); return w; } await sleep(300); } return null; }
 const shot = async (w, n) => { try { await w.screenshot({ path: path.join(SHOTS, n + '.png') }); } catch (e) { console.log('shot fail', n, e.message); } };
@@ -37,7 +37,8 @@ const MARK = 'VPG-TEST-123';
     await app.close();
   }
   // 2) Mở file như nhấp đúp
-  const cases = [['mau.docx', 'docs.html'], ['mau.md', 'docs.html'], ['mau.rtf', 'docs.html'], ['mau.xlsx', 'sheets.html'], ['mau.csv', 'sheets.html'], ['mau.pptx', 'slides.html'], ['mau.pdf', 'pdf.html']];
+  const cases = [['mau.docx', 'docs.html'], ['mau.md', 'docs.html'], ['mau.rtf', 'docs.html'], ['mau.xlsx', 'sheets.html'], ['mau.csv', 'sheets.html'], ['mau.pptx', 'slides.html'], ['mau.pdf', 'pdf.html'],
+    ['mau.doc', 'docs.html'], ['mau.ppt', 'slides.html']]; // hai tệp cuối đổi qua LibreOffice đã cài
   for (const [file, page] of cases) {
     const app = await launch([path.join(FIX, file)]);
     const w = await waitWin(app, page);
@@ -46,9 +47,19 @@ const MARK = 'VPG-TEST-123';
       await sleep(4000); const t = await text(w);
       const hasMark = t.includes(MARK) || t.includes('Xin chào Việt Nam');
       console.log(file, 'text-has-marker=', hasMark, 'len', t.length);
-      rec(`nạp nội dung ${file}`, hasMark || !page.startsWith('docs'), hasMark ? 'thấy dấu' : 'xác nhận bằng ảnh chụp');
+      const must = page.startsWith('docs') || file.endsWith('.ppt');
+      rec(`nạp nội dung ${file}`, hasMark || !must, hasMark ? 'thấy dấu' : 'xác nhận bằng ảnh chụp');
       await shot(w, '03-open-' + file.replace('.', '-'));
     }
+    await app.close();
+  }
+  // 2b) Máy chưa cài LibreOffice: .doc vẫn mở được phần chữ
+  {
+    const app = await launch([path.join(FIX, 'mau.doc')], { VPG_SOFFICE: 'none' });
+    const w = await waitWin(app, 'docs.html');
+    if (w) await sleep(4000);
+    const t = w ? await text(w) : '';
+    rec('không có LibreOffice vẫn mở được chữ của .doc', t.includes(MARK), `len=${t.length}`);
     await app.close();
   }
   // 3) Mở, sửa, lưu lại từng loại
