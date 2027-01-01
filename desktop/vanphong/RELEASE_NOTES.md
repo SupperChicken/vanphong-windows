@@ -1,3 +1,7 @@
+## Mới trong 1.4.0
+- Mở được Word và PowerPoint đời cũ (.doc, .ppt) và OpenDocument (.odt, .odp), giữ bảng và định dạng, nếu máy đã cài LibreOffice (miễn phí, libreoffice.org). Tệp không gửi đi đâu.
+- Máy chưa cài LibreOffice: .doc, .odt, .rtf mở phần chữ như trước.
+
 ## Mới trong 1.3.3
 - Mọi trang dùng chung một thanh công cụ: Văn bản, Bảng tính, Trình chiếu, PDF, Chuyển đổi, Công văn, Quét, Ký tên.
 - Trang tải đổi sang giao diện sáng, đồng bộ.

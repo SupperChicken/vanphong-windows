@@ -1,5 +1,6 @@
 // Chuyển .odt/.rtf/.doc sang HTML để công cụ Văn bản mở được.
 const fs = require('fs'), path = require('path');
+const { convertOld, findSoffice } = require('./libreoffice');
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 
 function odtToHtml(buf) {
@@ -59,16 +60,22 @@ async function docToHtml(buf) {
   return doc.getBody().split(/\r?\n/).map(l => `<p>${l ? esc(l) : '<br>'}</p>`).join('\n');
 }
 
-// Trả về { name, data:Buffer } đã sẵn sàng cho công cụ, hoặc null nếu không cần chuyển.
+// Trả về { name, data:Buffer, note? } đã sẵn sàng cho công cụ, hoặc { missing } khi tệp cần LibreOffice.
+// note = 'basic': chỉ lấy được chữ vì máy chưa cài LibreOffice.
 async function prepare(file) {
-  const ext = path.extname(file).toLowerCase(), base = path.basename(file, ext);
+  const ext = path.extname(file).toLowerCase(), base = path.basename(file, path.extname(file));
+  if (['.doc', '.odt', '.rtf', '.ppt', '.odp'].includes(ext)) {
+    const done = await convertOld(file);
+    if (done) return done;
+    if (ext === '.ppt' || ext === '.odp') return { missing: !findSoffice() ? 'app' : 'file' };
+  }
   const raw = fs.readFileSync(file);
   if (['.odt', '.rtf', '.doc'].includes(ext)) {
     let body;
     try { body = ext === '.odt' ? odtToHtml(raw) : ext === '.rtf' ? rtfToHtml(raw) : await docToHtml(raw); }
     catch (e) { body = `<p>Không đọc được tệp ${esc(path.basename(file))}: ${esc(String(e.message || e))}</p>`; }
     const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>${esc(base)}</title></head><body>${body}</body></html>`;
-    return { name: base + '.html', data: Buffer.from(html, 'utf8') };
+    return { name: base + '.html', data: Buffer.from(html, 'utf8'), note: findSoffice() ? undefined : 'basic' };
   }
   return { name: path.basename(file), data: raw };
 }

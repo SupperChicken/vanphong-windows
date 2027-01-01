@@ -5,7 +5,7 @@ Bản cài Windows của [Văn Phòng Gọn](https://orvane.vn/vanphong/) (Word,
 ## Cách hoạt động
 - `scripts/prepare-www.js` gom `public/vanphong/` và các file gốc site mà trang cần (favicon, icon) vào `www/`. Bỏ service worker (app đã có bản offline), thay `ttt-log.js` bằng bản rỗng, bỏ nút tải khỏi hub trong app.
 - `src/main.js` nạp trang qua giao thức riêng `app://local/`. Mỗi công cụ mở cửa sổ riêng, menu tiếng Việt (Tệp, Sửa, Xem, Trợ giúp), hộp thoại Mở/Lưu là hộp thoại gốc của Windows (tải file về luôn hỏi nơi lưu).
-- Nhấp đúp file: Windows chạy `VanPhongGon.exe "đường-dẫn"`. `main.js` chọn công cụ theo đuôi file, `src/handoff.html` ghi file vào cơ chế handoff có sẵn của hub (IndexedDB `vpg-handoff`) rồi mở công cụ. `.odt`, `.rtf`, `.doc` được `src/convert.js` đổi sang HTML trước khi nạp vào Văn bản (giữ chữ và đoạn, không giữ định dạng phức tạp).
+- Nhấp đúp file: Windows chạy `VanPhongGon.exe "đường-dẫn"`. `main.js` chọn công cụ theo đuôi file, `src/handoff.html` ghi file vào cơ chế handoff có sẵn của hub (IndexedDB `vpg-handoff`) rồi mở công cụ. `.doc`, `.odt`, `.rtf`, `.ppt`, `.odp`: nếu máy đã cài LibreOffice, `src/libreoffice.js` đổi sang `.docx`/`.pptx` (giữ định dạng). Chưa cài thì `.doc`, `.odt`, `.rtf` được `src/convert.js` đổi sang HTML (chỉ chữ và đoạn); `.ppt`, `.odp` cần LibreOffice.
 - Liên kết file: docx doc odt rtf md → Văn bản; xlsx xls xlsm csv ods → Bảng tính; pptx → Trình chiếu; pdf → PDF.
 
 ## Build

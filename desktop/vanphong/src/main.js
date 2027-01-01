@@ -17,7 +17,7 @@ const TOOLS = {
 const EXT = {
   docs: ['.docx', '.doc', '.odt', '.rtf', '.md', '.txt', '.html', '.htm'],
   sheets: ['.xlsx', '.xls', '.xlsm', '.csv', '.tsv', '.ods'],
-  slides: ['.pptx'],
+  slides: ['.pptx', '.ppt', '.odp'],
   pdf: ['.pdf'],
 };
 const toolOf = f => { const e = path.extname(f).toLowerCase(); return Object.keys(EXT).find(k => EXT[k].includes(e)) || null; };
@@ -74,13 +74,37 @@ async function openFiles(files) {
   const groups = {};
   for (const f of files) { if (!fs.existsSync(f)) continue; const k = toolOf(f); if (k) (groups[k] ||= []).push(f); else dialog.showErrorBox('Văn Phòng Gọn', `Chưa hỗ trợ loại tệp này:\n${f}`); }
   for (const [tool, list] of Object.entries(groups)) {
-    const items = [];
-    for (const f of list) { const p = await prepare(f); items.push({ name: p.name, type: '', data: p.data }); }
+    const items = [], opened = [];
+    for (const f of list) {
+      const p = await prepare(f);
+      if (p.missing) { await askLibreOffice(f, p.missing); continue; }
+      if (p.note === 'basic') tipLibreOffice();
+      items.push({ name: p.name, type: '', data: p.data }); opened.push(f);
+    }
+    if (!items.length) { if (!BrowserWindow.getAllWindows().length) openTool('hub'); continue; }
     // mỗi lần mở tệp = một cửa sổ mới, không ghi đè bài đang soạn dở
     const w = createWindow(tool, `${ORIGIN}/vanphong/_handoff.html?to=${TOOLS[tool].page}`, false);
     pending.set(w.webContents.id, items);
-    app.addRecentDocument(list[0]);
+    app.addRecentDocument(opened[0]);
   }
+}
+const LO_URL = 'https://www.libreoffice.org/download/';
+// .ppt/.odp chỉ mở được qua LibreOffice cài sẵn trên máy
+async function askLibreOffice(file, why) {
+  const name = path.basename(file);
+  if (process.env.VPG_TEST_SAVE_DIR) { console.log('LibreOffice', why, name); return; } // kiểm thử tự động không bấm hộp thoại được
+  if (why !== 'app') { dialog.showErrorBox('Văn Phòng Gọn', `Không đọc được ${name}: tệp có thể hỏng hoặc đặt mật khẩu.`); return; }
+  const r = await dialog.showMessageBox({ type: 'info', title: 'Cần LibreOffice', message: `Để mở ${name}, máy cần cài LibreOffice (miễn phí).`,
+    detail: 'Văn Phòng Gọn dùng LibreOffice trên máy để đọc tệp đời cũ. Tệp không gửi đi đâu.', buttons: ['Mở trang tải LibreOffice', 'Đóng'], defaultId: 0, cancelId: 1 });
+  if (r.response === 0) shell.openExternal(LO_URL);
+}
+let tipped = false; // nhắc một lần mỗi lần chạy
+function tipLibreOffice() {
+  if (tipped || process.env.VPG_TEST_SAVE_DIR) return;
+  tipped = true;
+  dialog.showMessageBox({ type: 'info', title: 'Mở bản chỉ có chữ', message: 'Tệp đời cũ đang mở chỉ có chữ, không giữ bảng và định dạng.',
+    detail: 'Cài LibreOffice (miễn phí) rồi mở lại để giữ nguyên định dạng.', buttons: ['Mở trang tải LibreOffice', 'Để sau'], defaultId: 1, cancelId: 1 })
+    .then(r => { if (r.response === 0) shell.openExternal(LO_URL); });
 }
 ipcMain.handle('vpg:take', e => { const l = pending.get(e.sender.id) || []; pending.delete(e.sender.id); return l; });
 
@@ -103,7 +127,7 @@ function buildMenu() {
         const r = await dialog.showOpenDialog({ title: 'Mở tệp', properties: ['openFile', 'multiSelections'], filters: [
           { name: 'Tất cả tệp hỗ trợ', extensions: all.map(e => e.slice(1)) },
           { name: 'Văn bản', extensions: EXT.docs.map(e => e.slice(1)) }, { name: 'Bảng tính', extensions: EXT.sheets.map(e => e.slice(1)) },
-          { name: 'Trình chiếu', extensions: ['pptx'] }, { name: 'PDF', extensions: ['pdf'] }] });
+          { name: 'Trình chiếu', extensions: EXT.slides.map(e => e.slice(1)) }, { name: 'PDF', extensions: ['pdf'] }] });
         if (!r.canceled) openFiles(r.filePaths);
       } },
       { type: 'separator' },
